@@ -1,0 +1,54 @@
+# The Xcode project, MdEdit.xcodeproj, is generated from this file by
+# XcodeGen: after changing it, run `xcodegen` here (Scripts/build.sh does
+# when XcodeGen is installed) and commit both.
+name: MdEdit
+options:
+  bundleIdPrefix: com.mdedit
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  MdEditKit:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  MdEdit:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: App
+        excludes:
+          - Resources/Help
+          - Resources/Localizable.xcstrings
+      - path: App/Resources/Help/Welcome.md
+        buildPhase: resources
+      - path: App/Resources/Help/CheatSheet.md
+        buildPhase: resources
+      - path: App/Resources/Localizable.xcstrings
+      # KaTeX and Mermaid for offline math and diagrams, once
+      # Scripts/fetch-vendor.sh has run; from jsDelivr otherwise.
+      - path: Resources/vendor
+        type: folder
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - package: MdEditKit
+        product: MarkdownKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mdedit.MdEdit
+        PRODUCT_NAME: MdEdit
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: App/Info.plist
+        # MDBackedTextStorage, the text storage's hottest primitives, in
+        # Objective-C so TextKit's calls do not cross into Swift.
+        SWIFT_OBJC_BRIDGING_HEADER: App/MdEdit-Bridging-Header.h
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_STRICT_CONCURRENCY: complete
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic

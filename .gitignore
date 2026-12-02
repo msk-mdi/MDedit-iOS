@@ -1,0 +1,10 @@
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.dSYM.zip
+*.dSYM
+.build/
+build/
+.swiftpm/
+.DS_Store
+Resources/vendor/
